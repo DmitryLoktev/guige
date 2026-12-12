@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство Selfomate</title>
+<meta name="claude:search" content="Руководство пользователя панели Selfomate на русском: регистрация, студии, настройки, бронирование, расписание, брони, съёмка, сессии, галереи, уведомления, баланс и профиль. Вверху читатель выбирает свой сервис бронирования (Selfomate, Acuity или SimplyBook), и страница показывает инструкции только для него. Длинная справочная страница с крупными скриншотами интерфейса, которые открываются во весь экран, похожа на help-центр продукта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm reference manual for studio staff, plain Russian
+   IDEA the panel's own look: white sheets on light grey, Selfomate yellow marks your choice
+   PICTURE the provider picker: three big buttons that reshape the whole manual
+   COLOUR grey ground, white sheets, ink #16181d, yellow #f2c200; providers yellow, blue #2f62d6, orange #d2541e
+   TYPE Figtree 800 headings, Figtree text
+   LAYOUT one 940px column, sticky section links with the picker, screenshots full column width */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#121316);--sheet:light-dark(#ffffff,#1b1d21);--ink:light-dark(#16181d,#eceae4);--mute:light-dark(#5d616b,#a3a6ad);--line:light-dark(#e2e2de,#2e3137);--yel:#f2c200;--yelsoft:light-dark(#fff6cc,#3a3214);--sm:#e0b400;--ac:#2f62d6;--sb:#d2541e;--nn:#7c7f87}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(25px,3vw,32px);margin-bottom:14px}
+h3{font-size:20px;margin:30px 0 10px}
+p{margin:0 0 12px}
+a{color:inherit}
+.top{background:var(--sheet);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,52px) max(5vw,16px) 28px}
+.wrap{max-width:940px;margin:0 auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+.flow li{display:flex;align-items:center;gap:4px}
+.flow li+li::before{content:"→";color:var(--mute);margin-right:4px}
+.flow b{font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.flow span{color:var(--mute)}
+.pick{margin:20px 0}
+.pick p{font-weight:600;margin-bottom:10px}
+.pbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:820px){.pbtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pb{font:600 16px Figtree,sans-serif;color:var(--ink);background:var(--sheet);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;min-height:44px}
+.pb small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.pb:hover{border-color:var(--c)}
+.pb:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.pb[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.pb i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;align-items:center;padding:6px 16px;margin:0 auto}
+@media(max-width:700px){nav .scroll{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--yelsoft);outline:none}
+main{padding:10px max(5vw,16px) 60px}
+section{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px);margin:22px auto 0;max-width:940px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+figure{margin:18px 0 22px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--mute);margin-top:7px}
+.q{background:var(--yelsoft);border-left:4px solid var(--yel);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px;margin:10px 0}
+.note{background:var(--bg);border-radius:10px;padding:12px 16px;margin:10px 0 16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:var(--c);margin-bottom:10px}
+.c-sm{--c:var(--sm)}.c-ac{--c:var(--ac)}.c-sb{--c:var(--sb)}.c-nn{--c:var(--nn)}
+.c-sm.tag{color:#1b1600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600}
+kbd{font:600 14px Figtree,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+code{font-size:14px;background:var(--bg);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;padding-left:40px;position:relative;margin-bottom:10px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--yel);color:#1b1600;font-weight:800;display:grid;place-items:center;font-size:14px}
+body[data-prov=sm] [data-p]:not([data-p~=sm]),body[data-prov=ac] [data-p]:not([data-p~=ac]),body[data-prov=sb] [data-p]:not([data-p~=sb]),body[data-prov=nn] [data-p]:not([data-p~=nn]){display:none}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+figure.mini{max-width:360px}
+figure.mid{max-width:620px}
+.shot{position:relative;display:block}
+.box{position:absolute;border:2px solid var(--yel);border-radius:6px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+.box b{position:absolute;top:-9px;left:-9px;width:18px;height:18px;border-radius:50%;background:var(--yel);color:#16181d;font:700 11px/18px Figtree,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+dialog .shot{display:inline-block}
+dialog .shot img{width:auto;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,10,12,.82)}
+dialog img{display:block;max-width:96vw;max-height:94vh;border-radius:8px;cursor:zoom-out}
+footer{max-width:940px;margin:24px auto 0;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.pbtns{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section.acc{margin-top:12px;padding-block:0}
+section.acc>h2{font-size:clamp(20px,2.4vw,25px);margin:0}
+.acc-t{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:clamp(16px,2.4vw,24px) 0;cursor:pointer;border-radius:8px}
+.acc-t:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+.acc-t:hover .chev{background:var(--yelsoft)}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s}
+.chev::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+section.acc.open .chev{transform:rotate(180deg)}
+section.acc>.pick{margin:0 0 clamp(16px,2.4vw,24px)}
+.acc-body{display:none;padding-bottom:clamp(20px,3vw,36px)}
+section.acc.open>.acc-body{display:block}
+section.acc.open>.acc-body>:first-child{margin-top:4px}
+nav .all{flex:none;font:600 14px Figtree,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;margin-left:8px;cursor:pointer}
+nav .all:hover,nav .all:focus-visible{background:var(--yelsoft);outline:none}
+@media print{.acc-body{display:block!important}.chev,nav .all{display:none}}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.top .wrap{position:relative}.lang{position:absolute;top:0;right:0;font:700 14px Figtree,sans-serif;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg)}.lang:hover,.lang:focus-visible{background:var(--yelsoft);outline:none}@media print{.lang{display:none}}
+ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px 0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-prov="sm">
+<header class="top"><div class="wrap">
+<a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+<h1>Как работать в панели Selfomate</h1>
+<ol class="flow" aria-label="Путь в системе">
+<li><b>Аккаунт</b></li>
+<li><b>Студия</b></li>
+<li><b>Сервис бронирования</b></li>
+<li><b>Бронь</b></li>
+<li><b>Сессия</b></li>
+<li><b>Галерея</b></li>
+</ol>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#start">Аккаунт</a><a href="#studios">Студии</a><a href="#settings">Настройки</a><a href="#providers">Бронирование</a><a href="#schedule" data-p="sm ac sb">Расписание</a><a href="#booking" data-p="sm ac sb">Бронь</a><a href="#shoot">Сессия</a><a href="#gallery">Галерея</a><a href="#notify">Уведомления</a><a href="#billing">Баланс</a><a href="#profile">Профиль</a><button class="all" type="button">Развернуть всё</button>
+</div></nav>
+
+<main>
+<section id="start">
+<h2>Создание аккаунта</h2>
+<p>Панель открывается на <a href="https://panel.selfomate.com">panel.selfomate.com</a>.</p>
+<ol class="steps">
+<li>На странице входа нажмите <kbd>Create an account</kbd>, введите email и пароль (не короче 6 символов).</li>
+<li>Откройте письмо <b>Confirm your registration</b> и нажмите <kbd>Confirm Email</kbd>. Ссылка действует 24 часа. Без этого шага войти не получится.</li>
+<li>Войдите через <kbd>Sign in</kbd>.</li>
+</ol>
+<p>Если забыли пароль: <kbd>Forgot password?</kbd> → email → письмо <b>Password reset</b>, ссылка действует 1 час.</p>
+</section>
+
+<section id="studios">
+<h2>Студии: создание и роли</h2>
+<p>На странице <b>Studios</b> видны все студии, где у вас есть роль. На карточке показаны роль и идёт ли сейчас сессия.</p>
+<figure><span class="shot"><img src="img/01-studios.jpg" alt="Список студий" loading="lazy"><i class="box" style="left:78.61%;top:1.67%;width:8.82%;height:4.37%"><b>1</b></i></span><figcaption>Список студий. 1 — создать студию.</figcaption></figure>
+<p><kbd>Create studio</kbd> → название → <kbd>Create</kbd>. Создатель студии становится её владельцем.</p>
+<figure><span class="shot"><img src="img/02-create-studio.jpg" alt="Диалог создания студии" loading="lazy"></span><figcaption>Создание студии.</figcaption></figure>
+<p>У новой студии сервис бронирования не выбран, поэтому в меню только <b>Sessions</b> и <b>Settings</b>. Пункт <b>Schedule</b> появится, когда вы его выберете.</p>
+<figure><span class="shot"><img src="img/04-new-studio-sessions.jpg" alt="Новая студия без расписания" loading="lazy"><i class="box" style="left:2.64%;top:89.72%;width:17.22%;height:4.88%"><b>1</b></i></span><figcaption>Новая студия: расписания пока нет. 1 — настройки студии.</figcaption></figure>
+<h3>Роли</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Что можно</th><th>Владелец (owner)</th><th>Менеджер (manager)</th></tr></thead>
+<tbody>
+<tr><td>Расписание, брони и сессии</td><td>да</td><td>да</td></tr>
+<tr><td>Настройки, пресеты, бронирование, сотрудники, удаление студии</td><td>да</td><td>нет</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="settings">
+<h2>Настройки студии: профиль, пресеты и сотрудники</h2>
+<h3>General</h3>
+<figure><span class="shot"><img src="img/05-settings-general.jpg" alt="Настройки General" loading="lazy"></span><figcaption>Settings → General.</figcaption></figure>
+<ul>
+<li><b>Studio name</b> и логотип (PNG, до 1 МБ).</li>
+<li><b>Jurisdiction</b>: где хранить файлы <i>новых</i> сессий (Default или EU). Уже созданные сессии это не меняет.</li>
+<li><b>Email</b>: почта студии для клиентов. Письма клиентам будут подписаны названием студии, а если клиент ответит, ответ придёт на эту почту.</li>
+<li><b>Telegram chat ID</b>: чат для уведомлений студии. Добавьте бота <a href="https://t.me/SelfomateBroBot"><b>@SelfomateBroBot</b></a> в свой Telegram-чат, узнайте у бота ID чата и вставьте его в это поле. Если поле пустое, уведомлений нет.</li>
+<li><b>Public link</b>: сайт студии. Логотип в письмах клиентам ведёт на него.</li>
+<li><b>Presets</b>: стили обработки фото. Стиль создаётся в <a href="https://www.darktable.org">darktable</a> и экспортируется в файл <code>.dtstyle</code>, который добавляется кнопкой «+». Включённые пресеты применяются к новым сессиям. Встроенный <code>orig</code> («просто оригинал») по умолчанию выключен.</li>
+</ul>
+<figure><span class="shot"><img src="img/06-settings-staff.jpg" alt="Сотрудники и удаление студии" loading="lazy"><i class="box" style="left:24.03%;top:68.25%;width:72.78%;height:6.30%"><b>1</b></i></span><figcaption>Staff и Danger zone. 1 — добавление сотрудника.</figcaption></figure>
+<ul>
+<li><b>Staff</b> (Settings → General, внизу страницы): введите email и нажмите <kbd>Add staff member</kbd>. Человек должен быть уже зарегистрирован; он получает роль manager. Владельца удалить нельзя.</li>
+<li><b>Danger zone → Delete studio</b>: для подтверждения нужно ввести название студии. Удаляется всё: настройки, брони, сессии и фото. Действие необратимо.</li>
+</ul>
+</section>
+
+<section id="providers">
+<h2>Бронирование</h2>
+<div class="pick">
+<p>Где ваши клиенты записываются на съёмку? Дальше в инструкции останется только ваш вариант.</p>
+<div class="pbtns" role="group" aria-label="Сервис бронирования">
+<button class="pb c-sm" id="p-sm" data-v="sm" aria-pressed="true"><i></i>Selfomate<small>наша страница записи</small></button>
+<button class="pb c-ac" id="p-ac" data-v="ac" aria-pressed="false"><i></i>Acuity Scheduling<small>записи ведутся в Acuity</small></button>
+<button class="pb c-sb" id="p-sb" data-v="sb" aria-pressed="false"><i></i>SimplyBook.me<small>записи ведутся в SimplyBook</small></button>
+<button class="pb c-nn" id="p-nn" data-v="nn" aria-pressed="false"><i></i>Другая система<small>или без онлайн-записи</small></button>
+</div>
+</div>
+<p>Сервис бронирования выбирается в <b>Settings → Booking → Provider</b>. У студии он один.</p>
+<figure><span class="shot"><img src="img/08-provider-select.jpg" alt="Выбор провайдера" loading="lazy"><i class="box" style="left:24.03%;top:21.85%;width:15.56%;height:6.94%"><b>1</b></i></span><figcaption>1 — поле Provider: None, Selfomate, Acuity, SimplyBook.</figcaption></figure>
+<h3 data-p="sm">Бронирование через Selfomate: вы сами задаёте слоты, опции и цены</h3>
+<h3 data-p="ac">Бронирование через Acuity: записи ведутся в Acuity, панель их подтягивает</h3>
+<h3 data-p="sb">Бронирование через SimplyBook: записи ведутся в SimplyBook, панель их подтягивает</h3>
+<h3 data-p="nn">Без бронирования в панели: записи ведёте в своей системе, съёмки запускаете как сессии</h3>
+
+<div data-p="sm">
+<h3>Настройка</h3>
+<ol class="steps">
+<li>В студии: <b>Settings → Booking</b>, Provider — Selfomate. <b>Booking app link</b> — ссылка на страницу записи для клиентов вида <code>https://b.selfomate.com/?sid=ID-студии</code>. Её размещают на сайте или в соцсетях.
+<figure><span class="shot"><img src="img/09-selfomate-settings.jpg" alt="Настройки Selfomate" loading="lazy"><i class="box" style="left:42.22%;top:40.36%;width:27.22%;height:4.88%"><b>1</b></i></span><figcaption>Booking → Selfomate. 1 — ссылка на страницу записи для клиентов.</figcaption></figure></li>
+<li>Задайте ограничения. <b>Minimum booking notice</b>: за сколько времени минимум можно записаться. <b>Cancellation period</b>: позже этого срока до начала клиент отменить уже не может. <b>Maximum booking advance</b>: насколько вперёд открыта запись. Эти ограничения касаются только клиентов, сотрудник в панели может всё.</li>
+<li>В <b>Working hours</b> укажите рабочие дни и часы.</li>
+<li>В <b>Booking slots</b> нажмите <kbd>Add slot</kbd> и создайте виды съёмки. Длительность складывается из Presession (подготовка), Session (съёмка) и Postsession (после); слоты идут подряд от открытия.
+<figure><span class="shot"><img src="img/11-create-slot.jpg" alt="Создание слота" loading="lazy"></span><figcaption>Add slot.</figcaption></figure></li>
+<li>В <b>Booking options</b> нажмите <kbd>Add option</kbd>: это то, что клиент выбирает при записи. Типы: Choice, Multiple choice, Enable/Disable, Number. Опцию можно сделать обязательной (Required) и платной (Paid).
+<figure><span class="shot"><img src="img/12-create-option.jpg" alt="Создание опции" loading="lazy"></span><figcaption>Add option.</figcaption></figure></li>
+<li>Нажмите <kbd>Save</kbd> внизу. Цена брони = цена слота + платные опции.
+<figure><span class="shot"><img src="img/10-selfomate-settings-bottom.jpg" alt="Слоты и опции" loading="lazy"></span><figcaption>Слоты, опции и кнопка Save.</figcaption></figure></li>
+</ol>
+<h3>Как записывается клиент</h3>
+<ol class="steps">
+<li>Открывает Booking app link, выбирает слот, опции, дату и время, вводит email.</li>
+<li>Получает письмо <b>Confirm your booking request</b> и нажимает <kbd>Confirm booking</kbd>. До этого бронь в статусе Unconfirmed и слот не занимает.</li>
+<li>Получает письмо <b>Your booking is confirmed</b> с кнопками «добавить в календарь» и ссылкой на отмену.</li>
+</ol>
+<h3>Что можно делать с бронями в панели</h3>
+<ul>
+<li>Создавать брони в расписании, в режиме Slots.</li>
+<li>Подтверждать неподтверждённые.</li>
+<li>Менять дату, слот и опции до начала сессии.</li>
+<li>Запускать и завершать сессию.</li>
+<li>Писать заметки и отменять брони.</li>
+</ul>
+</div>
+
+<div data-p="ac">
+<h3>Подключение</h3>
+<ol class="steps">
+<li>В панели откройте <b>Integrations</b> (меню аккаунта, кружок справа вверху) и у Acuity Scheduling нажмите <kbd>Connect</kbd>. Войдите в <a href="https://secure.acuityscheduling.com">Acuity</a> и разрешите доступ. Подключает владелец студии.
+<figure><span class="shot"><img src="img/26-integrations.jpg" alt="Интеграции" loading="lazy"><i class="box" style="left:1.60%;top:8.74%;width:31.94%;height:11.83%"><b>1</b></i></span><figcaption>Integrations. 1 — Acuity Scheduling: Connect / Disconnect.</figcaption></figure></li>
+<li>В студии: <b>Settings → Booking</b>, Provider — Acuity, в <b>Acuity calendar</b> выберите календарь, <kbd>Save</kbd>. Часовой пояс берётся из календаря. Один календарь привязывается только к одной студии.
+<figure><span class="shot"><img src="img/27-acuity-settings.jpg" alt="Настройки Acuity" loading="lazy"><i class="box" style="left:42.22%;top:24.94%;width:27.15%;height:5.01%"><b>1</b></i></span><figcaption>Booking → Acuity. 1 — календарь Acuity.</figcaption></figure></li>
+</ol>
+<h3>Как брони попадают в панель</h3>
+<ul>
+<li>Новые и изменённые записи появляются сразу. Записи, которые были в Acuity до подключения (на 14 дней назад и 60 вперёд), подтянутся при первом запуске синхронизации, в течение 30 минут. Дальше она идёт раз в 30 минут.</li>
+<li>Брони приходят подтверждёнными. Если запись отменили в Acuity, в панели она тоже станет Canceled.</li>
+</ul>
+<h3>Что можно делать с бронями в панели</h3>
+<ul>
+<li>Запускать и завершать сессию.</li>
+<li>Писать заметки и отменять брони: всё уходит в Acuity.</li>
+<li>Дату и тип записи меняйте в Acuity. На данный момент создать бронь из нашей панели нельзя.</li>
+</ul>
+</div>
+
+<div data-p="sb">
+<h3>Подключение</h3>
+<ol class="steps">
+<li>В панели откройте <b>Integrations</b> (меню аккаунта, кружок справа вверху) и у SimplyBook.me нажмите <kbd>Connect</kbd>. Под каждым полем есть подсказка: Company login — имя из адреса вашего сайта записи, User login — email, с которым вы входите в SimplyBook.
+<figure class="mini"><span class="shot"><img src="img/41c-sb-connect.jpg" alt="Подключение SimplyBook" loading="lazy"><i class="box" style="left:20.21%;top:78.54%;width:18.33%;height:5.37%"><b>1</b></i></span><figcaption>1 — ссылка на страницу ключей в SimplyBook.</figcaption></figure></li>
+<li>Для API User Key нажмите ссылку <b>API keys page</b> под полем (сначала заполните Company login). Откроется SimplyBook:
+<ol class="sub">
+<li>Нажмите <kbd>Generate New Key</kbd>.
+<figure class="mid"><span class="shot"><img src="img/32c-sb-api-keys.jpg" alt="SimplyBook: API User Keys" loading="lazy"></span><figcaption>Страница API User Keys в SimplyBook.</figcaption></figure></li>
+<li>Введите имя, например Selfomate, выберите срок <b>5 years</b> и нажмите <kbd>Generate Key</kbd>. Долгий срок нужен, чтобы ключ не истёк посреди работы; отозвать его можно в любой момент кнопкой <b>Revoke</b>.
+<figure class="mini"><span class="shot"><img src="img/33c-sb-new-key.jpg" alt="SimplyBook: новый ключ" loading="lazy"><i class="box" style="left:5.28%;top:68.44%;width:18.30%;height:8.20%"><b>1</b></i></span><figcaption>1 — срок 5 years.</figcaption></figure></li>
+<li>Скопируйте показанный ключ в поле API User Key в панели и нажмите <kbd>Connect</kbd>.
+<figure class="mid"><span class="shot"><img src="img/32r-sb-key-row.jpg" alt="SimplyBook: ключ в списке" loading="lazy"></span><figcaption>Готовый ключ в списке: Revoke отзывает его.</figcaption></figure></li>
+</ol></li>
+<li>В студии: <b>Settings → Booking</b>, Provider — SimplyBook, в <b>SimplyBook provider</b> выберите провайдера из SimplyBook (Service provider), <kbd>Save</kbd>. Один провайдер привязывается только к одной студии.
+<figure class="mid"><span class="shot"><img src="img/28c-simplybook-settings.jpg" alt="Настройки SimplyBook" loading="lazy"></span><figcaption>Settings → Booking.</figcaption></figure></li>
+</ol>
+<h3>Как брони попадают в панель</h3>
+<ul>
+<li>Новые и изменённые записи появляются сразу. Записи, которые были в SimplyBook до подключения (на 14 дней назад и 60 вперёд), подтянутся при первом запуске синхронизации, в течение 30 минут. Дальше она идёт раз в 30 минут.</li>
+<li>Если в SimplyBook включено подтверждение записей (Approve booking), брони приходят неподтверждёнными (Unconfirmed). Подтвердить их можно на странице брони в панели.</li>
+</ul>
+<h3>Что можно делать с бронями в панели</h3>
+<ul>
+<li>Подтверждать неподтверждённые: подтверждение уходит в SimplyBook.</li>
+<li>Запускать и завершать сессию.</li>
+<li>Писать заметки и отменять брони: всё уходит в SimplyBook.</li>
+<li>Дату и услугу меняйте в SimplyBook. На данный момент создать бронь из нашей панели нельзя.</li>
+</ul>
+<p>Если на карточке интеграции появилось предупреждение о ключе, создайте новый API User Key и переподключитесь: Disconnect, затем Connect.</p>
+</div>
+<div data-p="nn">
+<ol class="steps">
+<li>В <b>Settings → Booking</b> ничего выбирать не нужно: если сервис бронирования не выбран, на работу студии это не влияет, просто расписания и броней не будет.</li>
+<li>Записи клиентов ведите там, где вам удобно: в другой системе, в таблице, в мессенджере.</li>
+<li>На съёмке откройте <b>Sessions</b>, нажмите «+» и выберите <b>Client</b>. Как это работает — в подразделе <a href="#no-booking">«Сессия без брони»</a>, он ниже, в конце раздела «Сессия».</li>
+</ol>
+<ul>
+<li>Email клиента у такой сессии нет, поэтому писем не будет. <b>Покажите клиенту QR-код</b> на странице сессии: по нему он откроет свою галерею.</li>
+<li>Студии в Telegram приходят сообщения о начале и конце сессии.</li>
+</ul>
+</div>
+</section>
+
+<section id="schedule" data-p="sm ac sb">
+<h2>Расписание показывает брони по статусам</h2>
+<figure><span class="shot"><img src="img/16-schedule-bookings.jpg" alt="Расписание с бронями" loading="lazy"><i class="box" style="left:22.50%;top:9.13%;width:13.75%;height:5.14%"><b>1</b></i></span><figcaption>Schedule, вид Week. 1 — переключатель Bookings / Slots. Цвета статусов — внизу справа.</figcaption></figure>
+<ul>
+<li>Вид <b>Day / Week / Month</b> и дата выбираются в левом меню. Стрелки и <kbd>Today</kbd> находятся сверху.</li>
+<li>Фильтр <b>Statuses</b>: по умолчанию Confirmed, Active, Completed. <span data-p="sm sb">Чтобы видеть неподтверждённые и отменённые, включите их.</span><span data-p="ac">Чтобы видеть отменённые, включите их.</span></li>
+<li>Цвет карточки показывает статус (легенда внизу). Клик по карточке открывает бронь.</li>
+</ul>
+<div data-p="sm">
+<p>В режиме <b>Slots</b> видны свободные слоты. <b>Создать бронь:</b> клик по свободному слоту → email клиента и опции → <kbd>Create</kbd>. Бронь сразу подтверждается, и клиенту уходит письмо <b>Your booking is confirmed</b>.</p>
+<figure><span class="shot"><img src="img/14-schedule-slots.jpg" alt="Свободные слоты" loading="lazy"><i class="box" style="left:25.76%;top:20.95%;width:10.28%;height:12.08%"><b>1</b></i></span><figcaption>Режим Slots. 1 — свободный слот: клик создаёт бронь.</figcaption></figure>
+<figure><span class="shot"><img src="img/15-new-booking.jpg" alt="Новая бронь" loading="lazy"></span><figcaption>Диалог New booking.</figcaption></figure>
+</div>
+<p data-p="ac">Свободных слотов в расписании нет: записи создаются в Acuity.</p>
+<p data-p="sb">Свободных слотов в расписании нет: записи создаются в SimplyBook.</p>
+</section>
+
+<section id="booking" data-p="sm ac sb">
+<h2>На странице брони все действия с ней</h2>
+<figure data-p="sm"><span class="shot"><img src="img/17-booking-page.jpg" alt="Страница брони" loading="lazy"><i class="box" style="left:4.93%;top:17.48%;width:3.06%;height:5.66%"><b>1</b></i><i class="box" style="left:7.92%;top:17.48%;width:2.36%;height:5.66%"><b>2</b></i><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.03%"><b>3</b></i></span><figcaption>Бронь до начала сессии. 1 — QR-код галереи, 2 — меню «три точки» (⋮), 3 — начать сессию.</figcaption></figure>
+<ul>
+<li>Слева показан статус, справа большая кнопка: ▶ <b>Start booking</b> или ■ <b>Complete booking</b>. Каждое действие нужно подтвердить.</li>
+<li>Ниже: дата и слот, клиент (ⓘ — имя, телефон, заметки), <b>Notes</b><span data-p="sm"> и <b>Options</b></span>.</li>
+<li data-p="sm">Меню «три точки» (⋮): <b>Confirm booking</b> (для неподтверждённых), <b>Edit booking</b> (до начала сессии), <b>Cancel booking</b> (для подтверждённых), <b>Reset PIN</b>.</li>
+<li><b>Reset PIN</b> появляется после старта сессии. Он сбрасывает код от галереи, если клиент его потерял.</li>
+<li data-p="ac">Меню «три точки» (⋮): <b>Open in Acuity</b> (открыть эту запись в Acuity), <b>Cancel booking</b> (для подтверждённых), <b>Reset PIN</b>.</li>
+<li data-p="sb">Меню «три точки» (⋮): <b>Confirm booking</b> (для неподтверждённых), <b>Open in SimplyBook</b> (список записей в SimplyBook), <b>Cancel booking</b> (для подтверждённых), <b>Reset PIN</b>.</li>
+</ul>
+<figure data-p="sm"><span class="shot"><img src="img/18-booking-menu.jpg" alt="Меню брони" loading="lazy"></span><figcaption>Меню «три точки» (⋮).</figcaption></figure>
+<figure data-p="ac"><span class="shot"><img src="img/29-acuity-booking-menu.jpg" alt="Меню брони Acuity" loading="lazy"></span><figcaption>Меню «три точки» (⋮) у брони Acuity.</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Статус</th><th>Что значит</th><th>Дальше</th></tr></thead>
+<tbody>
+<tr data-p="sm sb"><td>Unconfirmed</td><td>ждёт подтверждения, слот не занимает</td><td>Confirmed, Canceled</td></tr>
+<tr><td>Confirmed</td><td>подтверждена, слот занят</td><td>Active, Canceled</td></tr>
+<tr><td>Active</td><td>идёт сессия, в студии одновременно только одна</td><td>Completed</td></tr>
+<tr><td>Completed</td><td>сессия завершена</td><td>Active: сессию можно возобновить кнопкой Start</td></tr>
+<tr><td>Canceled</td><td>отменена, финальный статус</td><td>Не меняется</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="shoot">
+<h2 data-p="nn">Запуск и стоп сессий</h2>
+<h2 data-p="sm ac sb">Кнопка ▶ начинает сессию, кнопка ■ завершает её и отправляет клиенту галерею</h2>
+<div data-p="sm ac sb">
+<figure><span class="shot"><img src="img/19-start-booking.jpg" alt="Подтверждение старта" loading="lazy"></span><figcaption>Start booking.</figcaption></figure>
+<ol class="steps">
+<li><b>Start booking</b> создаёт сессию и запускает таймер. Фото с камеры начинают попадать в сессию.</li>
+<li>Во время сессии видны <b>Presets</b> (стили этой сессии, их можно поменять), <b>Statistic</b> (сколько кадров в обработке, готово или с ошибкой) и сами кадры. Страница обновляется сама.</li>
+<li>Иконка QR показывает код со ссылкой на галерею клиента.</li>
+<li><b>Complete booking</b> завершает сессию. Клиенту уходит письмо <b>Your booking is complete</b> со ссылкой на галерею и PIN.</li>
+</ol>
+<figure><span class="shot"><img src="img/20-booking-active.jpg" alt="Идёт сессия" loading="lazy"><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.67%"><b>1</b></i><i class="box" style="left:30.97%;top:17.22%;width:7.15%;height:4.11%"><b>2</b></i></span><figcaption>Идёт сессия. 1 — завершить, 2 — фото, которыми поделился клиент.</figcaption></figure>
+<figure><span class="shot"><img src="img/21-qr.jpg" alt="QR-код галереи" loading="lazy"></span><figcaption>QR-код галереи.</figcaption></figure>
+<figure><span class="shot"><img src="img/25-booking-completed.jpg" alt="Сессия завершена" loading="lazy"><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.67%"><b>1</b></i></span><figcaption>Completed. 1 — продолжить ту же сессию.</figcaption></figure>
+</div>
+<p>Пока идёт сессия, в левом меню виден пункт с таймером; он ведёт к ней. Если в студии уже идёт другая сессия, новую не запустить.</p>
+<h3>Сессии</h3>
+<figure><span class="shot"><img src="img/23-sessions-list.jpg" alt="Список сессий" loading="lazy"><i class="box" style="left:2.64%;top:60.15%;width:17.22%;height:4.88%"><b>1</b></i></span><figcaption>Sessions: все сессии за период. 1 — сессия, которая идёт сейчас.</figcaption></figure>
+<p>Кадры можно фильтровать по статусу. <b>Re-render</b> заново обрабатывает кадры с ошибкой. Удалить кадр можно, только когда он не обрабатывается.</p>
+<h3 id="no-booking">Сессия без брони</h3>
+<p>На странице Sessions нажмите «+» и выберите тип сессии. Сессия запускается кнопкой <b>Start session</b> и завершается кнопкой <b>Stop session</b>.</p>
+<figure><img src="img/24-create-session.png" alt="Создать сессию" loading="lazy" style="max-width:420px"><figcaption>Client или Service.</figcaption></figure>
+<ul>
+<li><b>Client</b> — для клиента без записи. Email клиента у такой сессии нет, поэтому писем не будет. <b>Покажите клиенту QR-код</b> на странице сессии: по нему он откроет свою галерею. Код для входа не нужен, клиент может задать его сам в галерее.</li>
+<li><b>Service</b> — для тестов: проверить камеру, свет и пресеты перед съёмками. Обработанные кадры видны прямо в панели, галерея открывается без кода, в Telegram сессия помечена <b>[service]</b>.</li>
+</ul>
+<figure class="mini"><span class="shot"><img src="img/42-service-session.jpg" alt="Сервисная сессия" loading="lazy"><i class="box" style="left:9.00%;top:3.00%;width:8.25%;height:39.00%"><b>1</b></i></span><figcaption>1 — метка сервисной сессии.</figcaption></figure>
+
+</section>
+
+<section id="gallery">
+<h2>Галерея доступна клиенту неделю</h2>
+<p>Галереи открываются на <a href="https://gallery.selfomate.com">gallery.selfomate.com</a>. Ссылка на галерею приходит клиенту в письме, если настроен букинг, а также зашита в QR-код на странице брони или сессии.</p>
+<figure><span class="shot"><img src="img/35-gallery.jpg" alt="Галерея клиента" loading="lazy"><i class="box" style="left:8.06%;top:1.29%;width:3.06%;height:5.66%"><b>1</b></i><i class="box" style="left:16.81%;top:1.29%;width:16.11%;height:5.66%"><b>2</b></i><i class="box" style="left:32.78%;top:1.29%;width:3.06%;height:5.66%"><b>3</b></i><i class="box" style="left:88.89%;top:1.29%;width:3.06%;height:5.66%"><b>4</b></i><i class="box" style="left:21.53%;top:50.00%;width:2.36%;height:4.11%"><b>5</b></i></span><figcaption>Галерея. 1 — код доступа, 2 — выбор пресета, 3 — показать кадры, которыми поделились, 4 — скачать архив, 5 — поделиться кадром со студией.</figcaption></figure>
+<ul>
+<li>Если сессия создана из брони, для входа нужен 5-значный код (PIN) из письма. Клиент может сам задать или сменить код кнопкой со щитом.</li>
+<li>Список сверху переключает пресет: все кадры показываются в выбранном стиле. В просмотре одного кадра пресеты переключаются внизу.</li>
+<li>Значком глаза на фото клиент делится кадром со студией. Студия видит такие фото в панели по кнопке <b>Shared</b>.</li>
+<li>Кнопка справа вверху скачивает архив: в нём кадры во всех пресетах.</li>
+<li>Если клиент потерял код, студия может его сбросить: меню «три точки» на странице брони → <b>Reset PIN</b>.</li>
+<li>Файлы хранятся 7 дней, затем становятся недоступны и через 14 дней удаляются. Пока идёт сессия, ничего не удаляется.</li>
+</ul>
+<figure><span class="shot"><img src="img/36-gallery-photo.jpg" alt="Просмотр фото" loading="lazy"><i class="box" style="left:63.47%;top:87.15%;width:2.36%;height:4.11%"><b>1</b></i><i class="box" style="left:41.88%;top:92.29%;width:10.83%;height:6.17%"><b>2</b></i></span><figcaption>Просмотр кадра. 1 — поделиться со студией, 2 — переключение пресетов.</figcaption></figure>
+<figure><span class="shot"><img src="img/37-gallery-download.jpg" alt="Скачивание архива" loading="lazy"></span><figcaption>Скачивание архива: в нём кадры во всех пресетах.</figcaption></figure>
+<figure><span class="shot"><img src="img/38-gallery-code.jpg" alt="Код доступа" loading="lazy"></span><figcaption>Set code: клиент задаёт свой код (1–6 цифр).</figcaption></figure>
+</section>
+
+<section id="notify">
+<h2>Клиент получает письма, студия — сообщения в Telegram</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Событие</th><th>Клиенту (email)</th><th>Студии (Telegram)</th></tr></thead>
+<tbody>
+<tr data-p="sm"><td>Запись на нашей странице</td><td>Confirm your booking request</td><td>new booking request</td></tr>
+<tr data-p="sm"><td>Бронь подтверждена</td><td>Your booking is confirmed</td><td>booking confirmed</td></tr>
+<tr data-p="sb"><td>Бронь подтверждена в панели</td><td>Пишет SimplyBook</td><td>Не отправляется</td></tr>
+<tr data-p="sm"><td>Изменены дата, слот, опции</td><td>Your booking was updated</td><td>booking updated</td></tr>
+<tr data-p="sm ac"><td>Start</td><td>Не отправляется</td><td>booking started</td></tr>
+<tr data-p="sb"><td>Start</td><td>Пишет SimplyBook</td><td>booking started</td></tr>
+<tr data-p="sm ac sb"><td>Complete</td><td>Your booking is complete (галерея, PIN)</td><td>booking completed</td></tr>
+<tr data-p="sm"><td>Отмена</td><td>Your booking was canceled</td><td>booking canceled</td></tr>
+<tr data-p="ac"><td>Отмена</td><td>Пишет Acuity</td><td>Не отправляется</td></tr>
+<tr data-p="sb"><td>Отмена</td><td>Пишет SimplyBook</td><td>Не отправляется</td></tr>
+<tr data-p="nn"><td>Start session</td><td>Не отправляется</td><td>session started</td></tr>
+<tr data-p="nn"><td>Stop session</td><td>Не отправляется</td><td>session stopped</td></tr>
+</tbody></table></div>
+<ul>
+<li data-p="ac sb">Новые записи и изменения, пришедшие из <span data-p="ac">Acuity</span><span data-p="sb">SimplyBook</span>, писем от нас не вызывают: клиенту пишет сам сервис.</li>
+<li>Письма на английском. В отправителе стоит название студии, ответы клиентов приходят на Email студии из настроек. Если Email не заполнен, отправитель — Selfomate Noreply.</li>
+</ul>
+</section>
+
+<section id="billing">
+<h2>Баланс общий для аккаунта</h2>
+<figure><span class="shot"><img src="img/30-billing.jpg" alt="Billing" loading="lazy"><i class="box" style="left:88.47%;top:1.41%;width:6.81%;height:4.88%"><b>1</b></i></span><figcaption>Billing: Income и Expenses. 1 — баланс, клик — пополнить.</figcaption></figure>
+<ul>
+<li>Баланс в долларах виден вверху на всех страницах. Пополнение — кнопка кошелька <b>Top up balance</b>. Платите с тем же email, что и аккаунт.</li>
+<li>Баланс может уйти в минус до −10 $, дальше вы не сможете запускать сессии, пока не пополните баланс.</li>
+<li><b>Income</b> — пополнения, <b>Expenses</b> — списания, сгруппированные по сессиям.</li>
+</ul>
+</section>
+
+<section id="profile">
+<h2>В профиле можно сменить пароль</h2>
+<figure><span class="shot"><img src="img/31-profile.jpg" alt="Профиль" loading="lazy"></span><figcaption>Profile.</figcaption></figure>
+<p>Email сменить нельзя. После смены пароля все остальные входы (другие браузеры и устройства) завершаются.</p>
+</section>
+
+<footer>Скриншоты сняты на тестовых студиях; названия, email и данные клиентов на них условные.</footer>
+</main>
+<dialog id="lb"></dialog>
+<script>
+{
+const names={sm:'Selfomate',ac:'Acuity',sb:'SimplyBook',nn:'Other'};
+const btns=[...document.querySelectorAll('.pb')];
+const setP=v=>{
+document.body.dataset.prov=v;
+btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+try{localStorage.setItem('guide-prov',v)}catch(e){}
+};
+let saved=null;
+try{saved=localStorage.getItem('guide-prov')}catch(e){}
+setP(names[saved]?saved:'sm');
+btns.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.v)));
+const T=['Развернуть всё','Свернуть всё'];
+const secs=[...document.querySelectorAll('main>section')];
+const allB=document.querySelector('nav .all');
+const vis=s=>getComputedStyle(s).display!=='none';
+const upd=()=>{const v=secs.filter(vis);allB.textContent=v.length&&v.every(s=>s.classList.contains('open'))?T[1]:T[0]};
+const tog=(s,o)=>{o=o??!s.classList.contains('open');s.classList.toggle('open',o);s.querySelectorAll(':scope>h2>.acc-t').forEach(b=>b.setAttribute('aria-expanded',String(o)));upd()};
+secs.forEach(s=>{
+const kids=[...s.children];let i=0;
+while(i<kids.length&&(kids[i].tagName==='H2'||kids[i].classList.contains('pick')))i++;
+const body=document.createElement('div');body.className='acc-body';body.id=s.id+'-body';
+body.append(...kids.slice(i));s.append(body);s.classList.add('acc');
+s.querySelectorAll(':scope>h2').forEach(h=>{
+const b=document.createElement('button');b.type='button';b.className='acc-t';
+b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+const t=document.createElement('span');t.append(...h.childNodes);b.append(t);
+b.insertAdjacentHTML('beforeend','<i class="chev" aria-hidden="true"></i>');
+h.append(b);b.addEventListener('click',()=>{const was=s.classList.contains('open');tog(s);if(was&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})});
+});
+});
+allB.addEventListener('click',()=>{const o=allB.textContent===T[0];secs.forEach(s=>tog(s,o))});
+const reveal=id=>{const el=document.getElementById(id);if(!el)return;const s=el.closest('section.acc');if(s)tog(s,true);const go=()=>el.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(go);if(s){s.querySelectorAll('img').forEach(i=>{if(!i.complete){i.loading='eager';i.addEventListener('load',go,{once:true})}});setTimeout(go,400)}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));if(!document.getElementById(id))return;e.preventDefault();try{history.replaceState(null,'','#'+id)}catch(_){}reveal(id)});
+btns.forEach(b=>b.addEventListener('click',()=>{upd();tog(document.getElementById('providers'),true)}));
+if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)));
+upd();
+const lb=document.getElementById('lb');
+
+document.querySelectorAll('figure .shot').forEach(sh=>{
+sh.addEventListener('click',()=>{lb.replaceChildren(sh.cloneNode(true));try{lb.showModal()}catch(e){}});
+});
+lb.addEventListener('click',()=>lb.close());
+}
+</script>
+</body>
+</html>
