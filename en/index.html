@@ -108,8 +108,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <ol class="flow" aria-label="How it fits together">
 <li><b>Account</b></li>
 <li><b>Studio</b></li>
-<li><b>Booking service</b></li>
-<li><b>Booking</b></li>
+<li><b>Booking <span>(optional)</span></b></li>
 <li><b>Session</b></li>
 <li><b>Gallery</b></li>
 </ol>
@@ -125,10 +124,10 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <p>The panel lives at <a href="https://panel.selfomate.com">panel.selfomate.com</a>.</p>
 <ol class="steps">
 <li>On the sign-in page, click <kbd>Create an account</kbd> and enter your email and a password (at least 6 characters).</li>
-<li>Open the <b>Confirm your registration</b> email and click <kbd>Confirm Email</kbd>. The link is valid for 24 hours. You can't sign in until you do this.</li>
-<li>Sign in with <kbd>Sign in</kbd>.</li>
+<li>Open the registration confirmation email and click the button in it. The link is valid for 24 hours. You can't sign in until you do this.</li>
+<li>Then click <kbd>Sign in</kbd>.</li>
 </ol>
-<p>Forgot your password? Click <kbd>Forgot password?</kbd>, enter your email and follow the link in the <b>Password reset</b> email. The link is valid for 1 hour.</p>
+<p>Forgot your password? Click <kbd>Forgot password?</kbd>, enter your email and follow the link in the email you receive. The link is valid for 1 hour.</p>
 </section>
 
 <section id="studios">
@@ -137,7 +136,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <figure><span class="shot"><img src="img/01-studios.jpg" alt="Studio list" loading="lazy"><i class="box" style="left:78.61%;top:1.67%;width:8.82%;height:4.37%"><b>1</b></i></span><figcaption>Studio list. 1 — create a studio.</figcaption></figure>
 <p>Click <kbd>Create studio</kbd>, enter a name and click <kbd>Create</kbd>. Whoever creates a studio becomes its owner.</p>
 <figure><span class="shot"><img src="img/02-create-studio.jpg" alt="Create studio dialog" loading="lazy"></span><figcaption>Creating a studio.</figcaption></figure>
-<p>A new studio has no booking service yet, so the menu only shows <b>Sessions</b> and <b>Settings</b>. <b>Schedule</b> appears once you choose one.</p>
+<p>A new studio has no booking service yet, so the menu only shows <b>Sessions</b> and <b>Settings</b>. A booking service is optional: without one, you start sessions manually in <b>Sessions</b> (see <a href="#providers">Booking setup</a>). <b>Schedule</b> appears once you choose a service.</p>
 <figure><span class="shot"><img src="img/04-new-studio-sessions.jpg" alt="New studio without a schedule" loading="lazy"><i class="box" style="left:2.64%;top:89.72%;width:17.22%;height:4.88%"><b>1</b></i></span><figcaption>A new studio: no schedule yet. 1 — studio settings.</figcaption></figure>
 <h3>Roles</h3>
 <div class="scroll"><table class="stack">
@@ -155,10 +154,10 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <ul>
 <li><b>Studio name</b> and logo (PNG, up to 1 MB).</li>
 <li><b>Jurisdiction</b>: where files of <i>new</i> sessions are stored (Default or EU). Existing sessions stay where they are.</li>
-<li><b>Email</b>: the studio's address for clients. Client emails are signed with your studio name, and client replies go to this address.</li>
+<li><b>Email</b>: the studio's address for clients. It is used for the transactional emails Selfomate sends to clients, such as the one when a session is complete with a link to the gallery. If a client replies to one, the reply goes to this address. The full list is in the <a href="#notify">notifications section</a>.</li>
 <li><b>Telegram chat ID</b>: the chat for studio notifications. Add <a href="https://t.me/SelfomateBroBot"><b>@SelfomateBroBot</b></a> to your Telegram chat, get the chat ID from the bot and paste it here. Leave it empty and there are no notifications.</li>
-<li><b>Public link</b>: your studio website. The logo in client emails links to it.</li>
-<li><b>Presets</b>: photo processing styles. Create a style in <a href="https://www.darktable.org">darktable</a>, export it as a <code>.dtstyle</code> file and add it with the «+» button. Enabled presets apply to new sessions. The built-in <code>orig</code> preset (just the original photo) is off by default.</li>
+<li><b>Public link</b>: a link to your studio website.</li>
+<li><b>Presets</b>: photo processing styles. Create a style in <a href="https://www.darktable.org">darktable</a>, export it as a <code>.dtstyle</code> file and add it with the “+” button. Enabled presets apply to new sessions. The built-in <code>orig</code> preset (just the original photo) is off by default.</li>
 </ul>
 <figure><span class="shot"><img src="img/06-settings-staff.jpg" alt="Staff and deleting the studio" loading="lazy"><i class="box" style="left:24.03%;top:68.25%;width:72.78%;height:6.30%"><b>1</b></i></span><figcaption>Staff and Danger zone. 1 — add a staff member.</figcaption></figure>
 <ul>
@@ -202,8 +201,8 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <h3>How a client books</h3>
 <ol class="steps">
 <li>Opens the Booking app link, picks a slot, options, date and time, and enters an email.</li>
-<li>Gets a <b>Confirm your booking request</b> email and clicks <kbd>Confirm booking</kbd>. Until then the booking is Unconfirmed and doesn't hold the slot.</li>
-<li>Gets a <b>Your booking is confirmed</b> email with “add to calendar” buttons and a cancellation link.</li>
+<li>Gets an email asking to confirm the booking and confirms it. Until then the booking is Unconfirmed and doesn't hold the slot.</li>
+<li>Gets an email saying the booking is confirmed.</li>
 </ol>
 <h3>What you can do with bookings in the panel</h3>
 <ul>
@@ -232,6 +231,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <ul>
 <li>Start and complete sessions.</li>
 <li>Add notes and cancel bookings: both are sent to Acuity.</li>
+<li>See the appointment type, the client's add-ons (<b>Add-ons</b>) and intake form answers (<b>Intake Forms</b>) on the booking page, exactly as they are in Acuity. They are also shown on the session page.</li>
 <li>Change the date or appointment type in Acuity. Creating bookings from our panel isn't available yet.</li>
 </ul>
 </div>
@@ -263,6 +263,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <li>Confirm unconfirmed bookings: the confirmation is sent to SimplyBook.</li>
 <li>Start and complete sessions.</li>
 <li>Add notes and cancel bookings: both are sent to SimplyBook.</li>
+<li>See the service, the client's add-ons (<b>Add-ons</b>, Service Add-ons in SimplyBook) and intake form answers (<b>Intake Forms</b>) on the booking page, exactly as they are in SimplyBook. They are also shown on the session page.</li>
 <li>Change the date or service in SimplyBook. Creating bookings from our panel isn't available yet.</li>
 </ul>
 <p>If the integration card shows a key warning, create a new API User Key and reconnect: Disconnect, then Connect.</p>
@@ -289,7 +290,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <li>The card color shows the status (legend at the bottom). Click a card to open the booking.</li>
 </ul>
 <div data-p="sm">
-<p><b>Slots</b> mode shows free slots. <b>To create a booking:</b> click a free slot → client email and options → <kbd>Create</kbd>. The booking is confirmed right away and the client gets a <b>Your booking is confirmed</b> email.</p>
+<p><b>Slots</b> mode shows free slots. <b>To create a booking:</b> click a free slot → client email and options → <kbd>Create</kbd>. The booking is confirmed right away and the client gets a confirmation email.</p>
 <figure><span class="shot"><img src="img/14-schedule-slots.jpg" alt="Free slots" loading="lazy"><i class="box" style="left:25.76%;top:20.95%;width:10.28%;height:12.08%"><b>1</b></i></span><figcaption>Slots mode. 1 — a free slot: click to create a booking.</figcaption></figure>
 <figure><span class="shot"><img src="img/15-new-booking.jpg" alt="New booking" loading="lazy"></span><figcaption>The New booking dialog.</figcaption></figure>
 </div>
@@ -302,7 +303,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <figure data-p="sm"><span class="shot"><img src="img/17-booking-page.jpg" alt="Booking page" loading="lazy"><i class="box" style="left:4.93%;top:17.48%;width:3.06%;height:5.66%"><b>1</b></i><i class="box" style="left:7.92%;top:17.48%;width:2.36%;height:5.66%"><b>2</b></i><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.03%"><b>3</b></i></span><figcaption>A booking before the session. 1 — gallery QR code, 2 — the ⋮ menu, 3 — start the session.</figcaption></figure>
 <ul>
 <li>The status is on the left, the big button on the right: ▶ <b>Start booking</b> or ■ <b>Complete booking</b>. You'll be asked to confirm each action.</li>
-<li>Below: date and slot, the client (ⓘ shows name, phone and notes), <b>Notes</b><span data-p="sm"> and <b>Options</b></span>.</li>
+<li>Below: date and slot, the client (ⓘ shows name, phone and notes), <b>Notes</b><span data-p="sm"> and <b>Options</b></span><span data-p="ac sb">, <b>Add-ons</b> and <b>Intake Forms</b> (when the client chose or filled them in; click the heading to expand)</span>.</li>
 <li data-p="sm">The ⋮ menu: <b>Confirm booking</b> (unconfirmed bookings), <b>Edit booking</b> (before the session starts), <b>Cancel booking</b> (confirmed bookings), <b>Reset PIN</b>.</li>
 <li><b>Reset PIN</b> appears once the session has started. It resets the gallery code if the client lost it.</li>
 <li data-p="ac">The ⋮ menu: <b>Open in Acuity</b> (opens this appointment in Acuity), <b>Cancel booking</b> (confirmed bookings), <b>Reset PIN</b>.</li>
@@ -310,6 +311,8 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 </ul>
 <figure data-p="sm"><span class="shot"><img src="img/18-booking-menu.jpg" alt="Booking menu" loading="lazy"></span><figcaption>The ⋮ menu.</figcaption></figure>
 <figure data-p="ac"><span class="shot"><img src="img/29-acuity-booking-menu.jpg" alt="Acuity booking menu" loading="lazy"></span><figcaption>The ⋮ menu on an Acuity booking.</figcaption></figure>
+<figure data-p="ac"><span class="shot"><img src="img/43-acuity-booking-extras.jpg" alt="Acuity booking with add-ons and intake form" loading="lazy"></span><figcaption>An Acuity booking: appointment type (MINI), Add-ons and Intake Forms expanded.</figcaption></figure>
+<figure data-p="sb"><span class="shot"><img src="img/44-sb-booking-extras.jpg" alt="SimplyBook booking with intake form" loading="lazy"></span><figcaption>A SimplyBook booking: service (Together) and intake form answers (Intake Forms). Add-ons, if the client chose any, appear under Add-ons above the form.</figcaption></figure>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Status</th><th>What it means</th><th>Next</th></tr></thead>
 <tbody>
@@ -324,13 +327,15 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <section id="shoot">
 <h2 data-p="nn">Starting and stopping sessions</h2>
 <h2 data-p="sm ac sb">▶ starts a session, ■ ends it and sends the client their gallery</h2>
+<p data-p="sm ac sb">The core of Selfomate is the session: it receives photos from the camera, processes them and builds the client's gallery. A booking is a client's appointment. It can be linked to a session: then ▶ on the booking starts the session, and ■ stops it and emails the client a link to the gallery and the PIN. You can also run a session without a booking, from the <b>Sessions</b> page (see <a href="#no-booking">Sessions without a booking</a>). In that case no email is sent, and the client opens the gallery with the QR code.</p>
+<p data-p="nn">The core of Selfomate is the session: it receives photos from the camera, processes them and builds the client's gallery. Sessions are created and started on the <b>Sessions</b> page (see <a href="#no-booking">Sessions without a booking</a>). No email is sent to the client; they open the gallery with the QR code.</p>
 <div data-p="sm ac sb">
 <figure><span class="shot"><img src="img/19-start-booking.jpg" alt="Start confirmation" loading="lazy"></span><figcaption>Start booking.</figcaption></figure>
 <ol class="steps">
 <li><b>Start booking</b> creates a session and starts the timer. Photos from the camera start coming into the session.</li>
 <li>During the session you see <b>Presets</b> (this session's styles, which you can change), <b>Statistic</b> (how many shots are processing, done or failed) and the shots themselves. The page updates on its own.</li>
 <li>The QR icon shows a code with the link to the client's gallery.</li>
-<li><b>Complete booking</b> ends the session. The client gets a <b>Your booking is complete</b> email with the gallery link and PIN.</li>
+<li><b>Complete booking</b> ends the session. The client gets an email with the gallery link and PIN.</li>
 </ol>
 <figure><span class="shot"><img src="img/20-booking-active.jpg" alt="Session in progress" loading="lazy"><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.67%"><b>1</b></i><i class="box" style="left:30.97%;top:17.22%;width:7.15%;height:4.11%"><b>2</b></i></span><figcaption>Session in progress. 1 — complete, 2 — photos the client shared.</figcaption></figure>
 <figure><span class="shot"><img src="img/21-qr.jpg" alt="Gallery QR code" loading="lazy"></span><figcaption>Gallery QR code.</figcaption></figure>
@@ -339,20 +344,20 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <p>While a session is running, the left menu shows an item with a timer that takes you to it. If another session is already running in the studio, you can't start a new one.</p>
 <h3>Sessions</h3>
 <figure><span class="shot"><img src="img/23-sessions-list.jpg" alt="Session list" loading="lazy"><i class="box" style="left:2.64%;top:60.15%;width:17.22%;height:4.88%"><b>1</b></i></span><figcaption>Sessions: all sessions for the period. 1 — the session running now.</figcaption></figure>
-<p>You can filter shots by status. <b>Re-render</b> reprocesses failed shots. A shot can only be deleted when it isn't being processed.</p>
+<p>You can filter shots by status. <b>Re-render</b> reprocesses failed shots.</p>
 <h3 id="no-booking">Sessions without a booking</h3>
-<p>On the Sessions page, click «+» and choose the session type. Start it with <b>Start session</b> and end it with <b>Stop session</b>.</p>
+<p>On the Sessions page, click “+” and choose the session type. Start it with <b>Start session</b> and end it with <b>Stop session</b>.</p>
 <figure><img src="img/24-create-session.png" alt="Create a session" loading="lazy" style="max-width:420px"><figcaption>Client or Service.</figcaption></figure>
 <ul>
 <li><b>Client</b>: for walk-in clients. There's no client email, so no emails are sent. <b>Show the client the QR code</b> on the session page: it opens their gallery. No code is needed to open the gallery, and the client can set one in the gallery.</li>
-<li><b>Service</b>: for testing the camera, lighting and presets before shoots. Processed shots show up right in the panel, the gallery opens without a code, and Telegram marks the session <b>[service]</b>.</li>
+<li><b>Service</b>: for testing the camera, lighting and presets before shoots. Processed shots show up right in the panel, the gallery opens without a code, and Telegram messages mark it as a service session.</li>
 </ul>
 <figure class="mini"><span class="shot"><img src="img/42-service-session.jpg" alt="Service session" loading="lazy"><i class="box" style="left:9.00%;top:3.00%;width:8.25%;height:39.00%"><b>1</b></i></span><figcaption>1 — service session label.</figcaption></figure>
 </section>
 
 <section id="gallery">
 <h2>Clients can access their gallery for a week</h2>
-<p>Galleries open at <a href="https://gallery.selfomate.com">gallery.selfomate.com</a>. The client gets the gallery link by email if booking is set up, and the link is also in the QR code on the booking or session page.</p>
+<p>Galleries open at <a href="https://gallery.selfomate.com">gallery.selfomate.com</a>. The client gets the gallery link by email if a booking is linked to the session, and the link is also in the QR code on the booking or session page.</p>
 <figure><span class="shot"><img src="img/35-gallery.jpg" alt="Client gallery" loading="lazy"><i class="box" style="left:8.06%;top:1.29%;width:3.06%;height:5.66%"><b>1</b></i><i class="box" style="left:16.81%;top:1.29%;width:16.11%;height:5.66%"><b>2</b></i><i class="box" style="left:32.78%;top:1.29%;width:3.06%;height:5.66%"><b>3</b></i><i class="box" style="left:88.89%;top:1.29%;width:3.06%;height:5.66%"><b>4</b></i><i class="box" style="left:21.53%;top:50.00%;width:2.36%;height:4.11%"><b>5</b></i></span><figcaption>Gallery. 1 — access code, 2 — preset, 3 — show shared shots, 4 — download archive, 5 — share a shot with the studio.</figcaption></figure>
 <ul>
 <li>If the session came from a booking, the client needs the 5-digit code (PIN) from the email to get in. They can set or change the code with the shield button.</li>
@@ -360,7 +365,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <li>The eye icon on a photo shares that shot with the studio. The studio sees shared photos in the panel under <b>Shared</b>.</li>
 <li>The button in the top right downloads an archive with the shots in every preset.</li>
 <li>If the client lost the code, the studio can reset it: the ⋮ menu on the booking page → <b>Reset PIN</b>.</li>
-<li>Files are kept for 7 days, then become unavailable and are deleted after 14 days. Nothing is deleted while a session is running.</li>
+<li>Files are kept for 7 days, then become unavailable and are deleted after 14 days.</li>
 </ul>
 <figure><span class="shot"><img src="img/36-gallery-photo.jpg" alt="Viewing a photo" loading="lazy"><i class="box" style="left:63.47%;top:87.15%;width:2.36%;height:4.11%"><b>1</b></i><i class="box" style="left:41.88%;top:92.29%;width:10.83%;height:6.17%"><b>2</b></i></span><figcaption>Viewing a shot. 1 — share with the studio, 2 — switch presets.</figcaption></figure>
 <figure><span class="shot"><img src="img/37-gallery-download.jpg" alt="Downloading the archive" loading="lazy"></span><figcaption>Downloading the archive: it has the shots in every preset.</figcaption></figure>
@@ -372,22 +377,21 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <div class="scroll"><table class="stack">
 <thead><tr><th>Event</th><th>Client (email)</th><th>Studio (Telegram)</th></tr></thead>
 <tbody>
-<tr data-p="sm"><td>Client books on your booking page</td><td>Confirm your booking request</td><td>new booking request</td></tr>
-<tr data-p="sm"><td>Booking confirmed</td><td>Your booking is confirmed</td><td>booking confirmed</td></tr>
-<tr data-p="sb"><td>Booking confirmed in the panel</td><td>Sent by SimplyBook</td><td>Not sent</td></tr>
-<tr data-p="sm"><td>Date, slot or options changed</td><td>Your booking was updated</td><td>booking updated</td></tr>
-<tr data-p="sm ac"><td>Start</td><td>Not sent</td><td>booking started</td></tr>
-<tr data-p="sb"><td>Start</td><td>Sent by SimplyBook</td><td>booking started</td></tr>
-<tr data-p="sm ac sb"><td>Complete</td><td>Your booking is complete (gallery, PIN)</td><td>booking completed</td></tr>
-<tr data-p="sm"><td>Canceled</td><td>Your booking was canceled</td><td>booking canceled</td></tr>
-<tr data-p="ac"><td>Canceled</td><td>Sent by Acuity</td><td>Not sent</td></tr>
-<tr data-p="sb"><td>Canceled</td><td>Sent by SimplyBook</td><td>Not sent</td></tr>
-<tr data-p="nn"><td>Start session</td><td>Not sent</td><td>session started</td></tr>
-<tr data-p="nn"><td>Stop session</td><td>Not sent</td><td>session stopped</td></tr>
+<tr data-p="sm"><td>Client books on your booking page</td><td>Asks to confirm the booking</td><td>Yes</td></tr>
+<tr data-p="sm"><td>Booking confirmed</td><td>Yes</td><td>Yes</td></tr>
+<tr data-p="sb"><td>Booking confirmed in the panel</td><td>Sent by SimplyBook</td><td>No</td></tr>
+<tr data-p="sm"><td>Date, slot or options changed</td><td>Yes</td><td>Yes</td></tr>
+<tr data-p="sm ac"><td>Session start ▶</td><td>No</td><td>Yes</td></tr>
+<tr data-p="sb"><td>Session start ▶</td><td>If a booking is linked, sent by SimplyBook</td><td>Yes</td></tr>
+<tr data-p="sm ac sb"><td>Session stop ■</td><td>If a booking is linked: gallery link and PIN</td><td>Yes</td></tr>
+<tr data-p="sm"><td>Canceled</td><td>Yes</td><td>Yes</td></tr>
+<tr data-p="ac"><td>Canceled</td><td>Sent by Acuity</td><td>No</td></tr>
+<tr data-p="sb"><td>Canceled</td><td>Sent by SimplyBook</td><td>No</td></tr>
+<tr data-p="nn"><td>Session start ▶</td><td>No</td><td>Yes</td></tr>
+<tr data-p="nn"><td>Session stop ■</td><td>No</td><td>Yes</td></tr>
 </tbody></table></div>
 <ul>
 <li data-p="ac sb">New bookings and changes coming from <span data-p="ac">Acuity</span><span data-p="sb">SimplyBook</span> don't trigger emails from us: the service emails the client itself.</li>
-<li>Emails are in English. The sender name is your studio name, and client replies go to the studio Email from settings. If Email is empty, the sender is Selfomate Noreply.</li>
 </ul>
 </section>
 

@@ -110,8 +110,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <ol class="flow" aria-label="Путь в системе">
 <li><b>Аккаунт</b></li>
 <li><b>Студия</b></li>
-<li><b>Сервис бронирования</b></li>
-<li><b>Бронь</b></li>
+<li><b>Бронь <span>(необязательно)</span></b></li>
 <li><b>Сессия</b></li>
 <li><b>Галерея</b></li>
 </ol>
@@ -127,10 +126,10 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <p>Панель открывается на <a href="https://panel.selfomate.com">panel.selfomate.com</a>.</p>
 <ol class="steps">
 <li>На странице входа нажмите <kbd>Create an account</kbd>, введите email и пароль (не короче 6 символов).</li>
-<li>Откройте письмо <b>Confirm your registration</b> и нажмите <kbd>Confirm Email</kbd>. Ссылка действует 24 часа. Без этого шага войти не получится.</li>
+<li>Откройте письмо с подтверждением регистрации и нажмите кнопку в нём. Ссылка действует 24 часа. Без этого шага войти не получится.</li>
 <li>Войдите через <kbd>Sign in</kbd>.</li>
 </ol>
-<p>Если забыли пароль: <kbd>Forgot password?</kbd> → email → письмо <b>Password reset</b>, ссылка действует 1 час.</p>
+<p>Если забыли пароль: <kbd>Forgot password?</kbd> → email → придёт письмо со ссылкой для сброса, она действует 1 час.</p>
 </section>
 
 <section id="studios">
@@ -139,7 +138,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <figure><span class="shot"><img src="img/01-studios.jpg" alt="Список студий" loading="lazy"><i class="box" style="left:78.61%;top:1.67%;width:8.82%;height:4.37%"><b>1</b></i></span><figcaption>Список студий. 1 — создать студию.</figcaption></figure>
 <p><kbd>Create studio</kbd> → название → <kbd>Create</kbd>. Создатель студии становится её владельцем.</p>
 <figure><span class="shot"><img src="img/02-create-studio.jpg" alt="Диалог создания студии" loading="lazy"></span><figcaption>Создание студии.</figcaption></figure>
-<p>У новой студии сервис бронирования не выбран, поэтому в меню только <b>Sessions</b> и <b>Settings</b>. Пункт <b>Schedule</b> появится, когда вы его выберете.</p>
+<p>У новой студии сервис бронирования не выбран, поэтому в меню только <b>Sessions</b> и <b>Settings</b>. Подключать его необязательно: без сервиса бронирования сессии запускаются вручную в <b>Sessions</b> (см. <a href="#providers">Бронирование</a>). Пункт <b>Schedule</b> появится, когда вы выберете сервис.</p>
 <figure><span class="shot"><img src="img/04-new-studio-sessions.jpg" alt="Новая студия без расписания" loading="lazy"><i class="box" style="left:2.64%;top:89.72%;width:17.22%;height:4.88%"><b>1</b></i></span><figcaption>Новая студия: расписания пока нет. 1 — настройки студии.</figcaption></figure>
 <h3>Роли</h3>
 <div class="scroll"><table class="stack">
@@ -157,9 +156,9 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <ul>
 <li><b>Studio name</b> и логотип (PNG, до 1 МБ).</li>
 <li><b>Jurisdiction</b>: где хранить файлы <i>новых</i> сессий (Default или EU). Уже созданные сессии это не меняет.</li>
-<li><b>Email</b>: почта студии для клиентов. Письма клиентам будут подписаны названием студии, а если клиент ответит, ответ придёт на эту почту.</li>
+<li><b>Email</b>: почта студии для клиентов. Она нужна для служебных писем, которые Selfomate отправляет клиенту, например о завершении съёмки со ссылкой на галерею. Если клиент ответит на такое письмо, ответ придёт на эту почту. Полный список писем — в <a href="#notify">разделе про уведомления</a>.</li>
 <li><b>Telegram chat ID</b>: чат для уведомлений студии. Добавьте бота <a href="https://t.me/SelfomateBroBot"><b>@SelfomateBroBot</b></a> в свой Telegram-чат, узнайте у бота ID чата и вставьте его в это поле. Если поле пустое, уведомлений нет.</li>
-<li><b>Public link</b>: сайт студии. Логотип в письмах клиентам ведёт на него.</li>
+<li><b>Public link</b>: ссылка на сайт студии.</li>
 <li><b>Presets</b>: стили обработки фото. Стиль создаётся в <a href="https://www.darktable.org">darktable</a> и экспортируется в файл <code>.dtstyle</code>, который добавляется кнопкой «+». Включённые пресеты применяются к новым сессиям. Встроенный <code>orig</code> («просто оригинал») по умолчанию выключен.</li>
 </ul>
 <figure><span class="shot"><img src="img/06-settings-staff.jpg" alt="Сотрудники и удаление студии" loading="lazy"><i class="box" style="left:24.03%;top:68.25%;width:72.78%;height:6.30%"><b>1</b></i></span><figcaption>Staff и Danger zone. 1 — добавление сотрудника.</figcaption></figure>
@@ -204,8 +203,8 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <h3>Как записывается клиент</h3>
 <ol class="steps">
 <li>Открывает Booking app link, выбирает слот, опции, дату и время, вводит email.</li>
-<li>Получает письмо <b>Confirm your booking request</b> и нажимает <kbd>Confirm booking</kbd>. До этого бронь в статусе Unconfirmed и слот не занимает.</li>
-<li>Получает письмо <b>Your booking is confirmed</b> с кнопками «добавить в календарь» и ссылкой на отмену.</li>
+<li>Получает письмо с просьбой подтвердить запись и подтверждает её. До этого бронь в статусе Unconfirmed и слот не занимает.</li>
+<li>Получает письмо о том, что бронь подтверждена.</li>
 </ol>
 <h3>Что можно делать с бронями в панели</h3>
 <ul>
@@ -234,6 +233,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <ul>
 <li>Запускать и завершать сессию.</li>
 <li>Писать заметки и отменять брони: всё уходит в Acuity.</li>
+<li>Смотреть на странице брони тип записи, допы клиента (<b>Add-ons</b>) и его ответы на анкеты (<b>Intake Forms</b>) — так, как они заполнены в Acuity. Они же видны на странице сессии.</li>
 <li>Дату и тип записи меняйте в Acuity. На данный момент создать бронь из нашей панели нельзя.</li>
 </ul>
 </div>
@@ -265,6 +265,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <li>Подтверждать неподтверждённые: подтверждение уходит в SimplyBook.</li>
 <li>Запускать и завершать сессию.</li>
 <li>Писать заметки и отменять брони: всё уходит в SimplyBook.</li>
+<li>Смотреть на странице брони услугу, допы клиента (<b>Add-ons</b>, в SimplyBook — Service Add-ons) и его ответы на анкету (<b>Intake Forms</b>) — так, как они заполнены в SimplyBook. Они же видны на странице сессии.</li>
 <li>Дату и услугу меняйте в SimplyBook. На данный момент создать бронь из нашей панели нельзя.</li>
 </ul>
 <p>Если на карточке интеграции появилось предупреждение о ключе, создайте новый API User Key и переподключитесь: Disconnect, затем Connect.</p>
@@ -291,7 +292,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <li>Цвет карточки показывает статус (легенда внизу). Клик по карточке открывает бронь.</li>
 </ul>
 <div data-p="sm">
-<p>В режиме <b>Slots</b> видны свободные слоты. <b>Создать бронь:</b> клик по свободному слоту → email клиента и опции → <kbd>Create</kbd>. Бронь сразу подтверждается, и клиенту уходит письмо <b>Your booking is confirmed</b>.</p>
+<p>В режиме <b>Slots</b> видны свободные слоты. <b>Создать бронь:</b> клик по свободному слоту → email клиента и опции → <kbd>Create</kbd>. Бронь сразу подтверждается, и клиенту уходит письмо о подтверждении.</p>
 <figure><span class="shot"><img src="img/14-schedule-slots.jpg" alt="Свободные слоты" loading="lazy"><i class="box" style="left:25.76%;top:20.95%;width:10.28%;height:12.08%"><b>1</b></i></span><figcaption>Режим Slots. 1 — свободный слот: клик создаёт бронь.</figcaption></figure>
 <figure><span class="shot"><img src="img/15-new-booking.jpg" alt="Новая бронь" loading="lazy"></span><figcaption>Диалог New booking.</figcaption></figure>
 </div>
@@ -304,7 +305,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <figure data-p="sm"><span class="shot"><img src="img/17-booking-page.jpg" alt="Страница брони" loading="lazy"><i class="box" style="left:4.93%;top:17.48%;width:3.06%;height:5.66%"><b>1</b></i><i class="box" style="left:7.92%;top:17.48%;width:2.36%;height:5.66%"><b>2</b></i><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.03%"><b>3</b></i></span><figcaption>Бронь до начала сессии. 1 — QR-код галереи, 2 — меню «три точки» (⋮), 3 — начать сессию.</figcaption></figure>
 <ul>
 <li>Слева показан статус, справа большая кнопка: ▶ <b>Start booking</b> или ■ <b>Complete booking</b>. Каждое действие нужно подтвердить.</li>
-<li>Ниже: дата и слот, клиент (ⓘ — имя, телефон, заметки), <b>Notes</b><span data-p="sm"> и <b>Options</b></span>.</li>
+<li>Ниже: дата и слот, клиент (ⓘ — имя, телефон, заметки), <b>Notes</b><span data-p="sm"> и <b>Options</b></span><span data-p="ac sb">, <b>Add-ons</b> и <b>Intake Forms</b> (если клиент их выбрал или заполнил; нажмите на заголовок, чтобы раскрыть)</span>.</li>
 <li data-p="sm">Меню «три точки» (⋮): <b>Confirm booking</b> (для неподтверждённых), <b>Edit booking</b> (до начала сессии), <b>Cancel booking</b> (для подтверждённых), <b>Reset PIN</b>.</li>
 <li><b>Reset PIN</b> появляется после старта сессии. Он сбрасывает код от галереи, если клиент его потерял.</li>
 <li data-p="ac">Меню «три точки» (⋮): <b>Open in Acuity</b> (открыть эту запись в Acuity), <b>Cancel booking</b> (для подтверждённых), <b>Reset PIN</b>.</li>
@@ -312,6 +313,8 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 </ul>
 <figure data-p="sm"><span class="shot"><img src="img/18-booking-menu.jpg" alt="Меню брони" loading="lazy"></span><figcaption>Меню «три точки» (⋮).</figcaption></figure>
 <figure data-p="ac"><span class="shot"><img src="img/29-acuity-booking-menu.jpg" alt="Меню брони Acuity" loading="lazy"></span><figcaption>Меню «три точки» (⋮) у брони Acuity.</figcaption></figure>
+<figure data-p="ac"><span class="shot"><img src="img/43-acuity-booking-extras.jpg" alt="Бронь Acuity с допами и анкетой" loading="lazy"></span><figcaption>Бронь Acuity: тип записи (MINI), Add-ons и Intake Forms раскрыты.</figcaption></figure>
+<figure data-p="sb"><span class="shot"><img src="img/44-sb-booking-extras.jpg" alt="Бронь SimplyBook с анкетой" loading="lazy"></span><figcaption>Бронь SimplyBook: услуга (Together) и ответы на анкету (Intake Forms). Допы, если клиент их выбрал, показываются в Add-ons над анкетой.</figcaption></figure>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Статус</th><th>Что значит</th><th>Дальше</th></tr></thead>
 <tbody>
@@ -326,13 +329,15 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <section id="shoot">
 <h2 data-p="nn">Запуск и стоп сессий</h2>
 <h2 data-p="sm ac sb">Кнопка ▶ начинает сессию, кнопка ■ завершает её и отправляет клиенту галерею</h2>
+<p data-p="sm ac sb">Главное в Selfomate — сессия: она принимает фото с камеры, обрабатывает их и собирает галерею клиента. Бронь — это запись клиента на время. Её можно привязать к сессии: тогда ▶ в брони запускает сессию, а ■ останавливает её и отправляет клиенту письмо с галереей и PIN. Сессию можно провести и без брони, на странице <b>Sessions</b> (см. <a href="#no-booking">Сессия без брони</a>). Тогда письма нет, галерею клиент открывает по QR-коду.</p>
+<p data-p="nn">Главное в Selfomate — сессия: она принимает фото с камеры, обрабатывает их и собирает галерею клиента. Сессии создаются и запускаются на странице <b>Sessions</b> (см. <a href="#no-booking">Сессия без брони</a>). Письма клиенту нет, галерею он открывает по QR-коду.</p>
 <div data-p="sm ac sb">
 <figure><span class="shot"><img src="img/19-start-booking.jpg" alt="Подтверждение старта" loading="lazy"></span><figcaption>Start booking.</figcaption></figure>
 <ol class="steps">
 <li><b>Start booking</b> создаёт сессию и запускает таймер. Фото с камеры начинают попадать в сессию.</li>
 <li>Во время сессии видны <b>Presets</b> (стили этой сессии, их можно поменять), <b>Statistic</b> (сколько кадров в обработке, готово или с ошибкой) и сами кадры. Страница обновляется сама.</li>
 <li>Иконка QR показывает код со ссылкой на галерею клиента.</li>
-<li><b>Complete booking</b> завершает сессию. Клиенту уходит письмо <b>Your booking is complete</b> со ссылкой на галерею и PIN.</li>
+<li><b>Complete booking</b> завершает сессию. Клиенту уходит письмо со ссылкой на галерею и PIN.</li>
 </ol>
 <figure><span class="shot"><img src="img/20-booking-active.jpg" alt="Идёт сессия" loading="lazy"><i class="box" style="left:23.89%;top:15.30%;width:5.28%;height:10.67%"><b>1</b></i><i class="box" style="left:30.97%;top:17.22%;width:7.15%;height:4.11%"><b>2</b></i></span><figcaption>Идёт сессия. 1 — завершить, 2 — фото, которыми поделился клиент.</figcaption></figure>
 <figure><span class="shot"><img src="img/21-qr.jpg" alt="QR-код галереи" loading="lazy"></span><figcaption>QR-код галереи.</figcaption></figure>
@@ -341,13 +346,13 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <p>Пока идёт сессия, в левом меню виден пункт с таймером; он ведёт к ней. Если в студии уже идёт другая сессия, новую не запустить.</p>
 <h3>Сессии</h3>
 <figure><span class="shot"><img src="img/23-sessions-list.jpg" alt="Список сессий" loading="lazy"><i class="box" style="left:2.64%;top:60.15%;width:17.22%;height:4.88%"><b>1</b></i></span><figcaption>Sessions: все сессии за период. 1 — сессия, которая идёт сейчас.</figcaption></figure>
-<p>Кадры можно фильтровать по статусу. <b>Re-render</b> заново обрабатывает кадры с ошибкой. Удалить кадр можно, только когда он не обрабатывается.</p>
+<p>Кадры можно фильтровать по статусу. <b>Re-render</b> заново обрабатывает кадры с ошибкой.</p>
 <h3 id="no-booking">Сессия без брони</h3>
 <p>На странице Sessions нажмите «+» и выберите тип сессии. Сессия запускается кнопкой <b>Start session</b> и завершается кнопкой <b>Stop session</b>.</p>
 <figure><img src="img/24-create-session.png" alt="Создать сессию" loading="lazy" style="max-width:420px"><figcaption>Client или Service.</figcaption></figure>
 <ul>
 <li><b>Client</b> — для клиента без записи. Email клиента у такой сессии нет, поэтому писем не будет. <b>Покажите клиенту QR-код</b> на странице сессии: по нему он откроет свою галерею. Код для входа не нужен, клиент может задать его сам в галерее.</li>
-<li><b>Service</b> — для тестов: проверить камеру, свет и пресеты перед съёмками. Обработанные кадры видны прямо в панели, галерея открывается без кода, в Telegram сессия помечена <b>[service]</b>.</li>
+<li><b>Service</b> — для тестов: проверить камеру, свет и пресеты перед съёмками. Обработанные кадры видны прямо в панели, галерея открывается без кода, в Telegram она отмечена как сервисная.</li>
 </ul>
 <figure class="mini"><span class="shot"><img src="img/42-service-session.jpg" alt="Сервисная сессия" loading="lazy"><i class="box" style="left:9.00%;top:3.00%;width:8.25%;height:39.00%"><b>1</b></i></span><figcaption>1 — метка сервисной сессии.</figcaption></figure>
 
@@ -355,7 +360,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 
 <section id="gallery">
 <h2>Галерея доступна клиенту неделю</h2>
-<p>Галереи открываются на <a href="https://gallery.selfomate.com">gallery.selfomate.com</a>. Ссылка на галерею приходит клиенту в письме, если настроен букинг, а также зашита в QR-код на странице брони или сессии.</p>
+<p>Галереи открываются на <a href="https://gallery.selfomate.com">gallery.selfomate.com</a>. Ссылка на галерею приходит клиенту в письме, если к сессии привязана бронь, а также зашита в QR-код на странице брони или сессии.</p>
 <figure><span class="shot"><img src="img/35-gallery.jpg" alt="Галерея клиента" loading="lazy"><i class="box" style="left:8.06%;top:1.29%;width:3.06%;height:5.66%"><b>1</b></i><i class="box" style="left:16.81%;top:1.29%;width:16.11%;height:5.66%"><b>2</b></i><i class="box" style="left:32.78%;top:1.29%;width:3.06%;height:5.66%"><b>3</b></i><i class="box" style="left:88.89%;top:1.29%;width:3.06%;height:5.66%"><b>4</b></i><i class="box" style="left:21.53%;top:50.00%;width:2.36%;height:4.11%"><b>5</b></i></span><figcaption>Галерея. 1 — код доступа, 2 — выбор пресета, 3 — показать кадры, которыми поделились, 4 — скачать архив, 5 — поделиться кадром со студией.</figcaption></figure>
 <ul>
 <li>Если сессия создана из брони, для входа нужен 5-значный код (PIN) из письма. Клиент может сам задать или сменить код кнопкой со щитом.</li>
@@ -363,7 +368,7 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <li>Значком глаза на фото клиент делится кадром со студией. Студия видит такие фото в панели по кнопке <b>Shared</b>.</li>
 <li>Кнопка справа вверху скачивает архив: в нём кадры во всех пресетах.</li>
 <li>Если клиент потерял код, студия может его сбросить: меню «три точки» на странице брони → <b>Reset PIN</b>.</li>
-<li>Файлы хранятся 7 дней, затем становятся недоступны и через 14 дней удаляются. Пока идёт сессия, ничего не удаляется.</li>
+<li>Файлы хранятся 7 дней, затем становятся недоступны и через 14 дней удаляются.</li>
 </ul>
 <figure><span class="shot"><img src="img/36-gallery-photo.jpg" alt="Просмотр фото" loading="lazy"><i class="box" style="left:63.47%;top:87.15%;width:2.36%;height:4.11%"><b>1</b></i><i class="box" style="left:41.88%;top:92.29%;width:10.83%;height:6.17%"><b>2</b></i></span><figcaption>Просмотр кадра. 1 — поделиться со студией, 2 — переключение пресетов.</figcaption></figure>
 <figure><span class="shot"><img src="img/37-gallery-download.jpg" alt="Скачивание архива" loading="lazy"></span><figcaption>Скачивание архива: в нём кадры во всех пресетах.</figcaption></figure>
@@ -375,22 +380,21 @@ ol.sub{margin:10px 0 0;padding-left:22px;list-style:decimal}ol.sub li{margin:8px
 <div class="scroll"><table class="stack">
 <thead><tr><th>Событие</th><th>Клиенту (email)</th><th>Студии (Telegram)</th></tr></thead>
 <tbody>
-<tr data-p="sm"><td>Запись на нашей странице</td><td>Confirm your booking request</td><td>new booking request</td></tr>
-<tr data-p="sm"><td>Бронь подтверждена</td><td>Your booking is confirmed</td><td>booking confirmed</td></tr>
-<tr data-p="sb"><td>Бронь подтверждена в панели</td><td>Пишет SimplyBook</td><td>Не отправляется</td></tr>
-<tr data-p="sm"><td>Изменены дата, слот, опции</td><td>Your booking was updated</td><td>booking updated</td></tr>
-<tr data-p="sm ac"><td>Start</td><td>Не отправляется</td><td>booking started</td></tr>
-<tr data-p="sb"><td>Start</td><td>Пишет SimplyBook</td><td>booking started</td></tr>
-<tr data-p="sm ac sb"><td>Complete</td><td>Your booking is complete (галерея, PIN)</td><td>booking completed</td></tr>
-<tr data-p="sm"><td>Отмена</td><td>Your booking was canceled</td><td>booking canceled</td></tr>
-<tr data-p="ac"><td>Отмена</td><td>Пишет Acuity</td><td>Не отправляется</td></tr>
-<tr data-p="sb"><td>Отмена</td><td>Пишет SimplyBook</td><td>Не отправляется</td></tr>
-<tr data-p="nn"><td>Start session</td><td>Не отправляется</td><td>session started</td></tr>
-<tr data-p="nn"><td>Stop session</td><td>Не отправляется</td><td>session stopped</td></tr>
+<tr data-p="sm"><td>Запись на нашей странице</td><td>Просьба подтвердить запись</td><td>Да</td></tr>
+<tr data-p="sm"><td>Бронь подтверждена</td><td>Да</td><td>Да</td></tr>
+<tr data-p="sb"><td>Бронь подтверждена в панели</td><td>Пишет SimplyBook</td><td>Нет</td></tr>
+<tr data-p="sm"><td>Изменены дата, слот, опции</td><td>Да</td><td>Да</td></tr>
+<tr data-p="sm ac"><td>Старт сессии ▶</td><td>Нет</td><td>Да</td></tr>
+<tr data-p="sb"><td>Старт сессии ▶</td><td>Если привязана бронь, пишет SimplyBook</td><td>Да</td></tr>
+<tr data-p="sm ac sb"><td>Стоп сессии ■</td><td>Если привязана бронь: ссылка на галерею и PIN</td><td>Да</td></tr>
+<tr data-p="sm"><td>Отмена</td><td>Да</td><td>Да</td></tr>
+<tr data-p="ac"><td>Отмена</td><td>Пишет Acuity</td><td>Нет</td></tr>
+<tr data-p="sb"><td>Отмена</td><td>Пишет SimplyBook</td><td>Нет</td></tr>
+<tr data-p="nn"><td>Старт сессии ▶</td><td>Нет</td><td>Да</td></tr>
+<tr data-p="nn"><td>Стоп сессии ■</td><td>Нет</td><td>Да</td></tr>
 </tbody></table></div>
 <ul>
 <li data-p="ac sb">Новые записи и изменения, пришедшие из <span data-p="ac">Acuity</span><span data-p="sb">SimplyBook</span>, писем от нас не вызывают: клиенту пишет сам сервис.</li>
-<li>Письма на английском. В отправителе стоит название студии, ответы клиентов приходят на Email студии из настроек. Если Email не заполнен, отправитель — Selfomate Noreply.</li>
 </ul>
 </section>
 
